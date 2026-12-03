@@ -4,28 +4,27 @@
     <h1 class="measure">Tell me about <span class="accent">your business.</span></h1>
     <p class="lead measure-wide">Two minutes here, then a short call. I'll tell you whether the math and the fit are there, including if they're not.</p>
 
-    <form class="form" action="https://formsubmit.co/3c6b469e2813a6c022ec9d9ce772e704" method="POST">
-      <input type="hidden" name="_subject" value="New inquiry from daniel-fox.com">
+    <form class="form" data-contact method="post">
       <input type="hidden" name="_next" value="https://daniel-fox.com/thanks.html">
-      <input type="hidden" name="_captcha" value="false">
-      <!-- No honeypot, on purpose: formsubmit drops any submission with
-           _honey set while still redirecting to the thanks page, and browser
-           autofill fills hidden fields it can classify (it ignores
-           autocomplete="off"). That combination silently killed a real
-           enquiry on signetartists.com the week of 2026-08-24. FormSubmit's
-           own server-side filtering is the spam layer; if spam grows,
-           escalate to a relay that logs submissions, never a silent trap.
-           The visible "company" field below is a real question for the
-           visitor, not a trap. -->
+      <!-- Spam protection lives in contact.js (see the note at its top). The
+           form has no action on purpose: a bot that only reads the HTML has no
+           address to post to. The off-screen field below is a trap people
+           never see; a message that fills it is still sent, marked as likely
+           spam, never dropped. The visible "company" field is a real question
+           for the visitor, not a trap. -->
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+        <label for="hp-x7">Leave this blank</label>
+        <input id="hp-x7" type="text" name="_hp" tabindex="-1" autocomplete="off">
+      </div>
 
       <label for="name">Your name</label>
-      <input id="name" type="text" name="name" required>
+      <input id="name" type="text" name="name" autocomplete="name" required>
 
       <label for="email">Email</label>
-      <input id="email" type="email" name="email" required>
+      <input id="email" type="email" name="email" autocomplete="email" required>
 
       <label for="company">Company</label>
-      <input id="company" type="text" name="company" required>
+      <input id="company" type="text" name="company" autocomplete="organization" required>
 
       <label for="website">Website</label>
       <input id="website" type="url" name="website" placeholder="https://">
@@ -43,9 +42,11 @@
       <label for="message">What's the gap you're feeling?</label>
       <textarea id="message" name="message" placeholder="What's working, what isn't, and what you wish someone would just take off your desk."></textarea>
 
-      <button class="btn btn-primary" type="submit">Send it over</button>
+      <button class="btn btn-primary" type="submit" disabled>Send it over</button>
+      <p data-contact-note role="status" aria-live="polite" hidden style="margin-top:1rem"></p>
+      <noscript><p style="margin-top:1rem">This form needs JavaScript turned on. You can grab a time directly below instead.</p></noscript>
     </form>
-    <script src="https://signetartists.com/enquiry.js" defer></script>
+    <script src="contact.js?v=20261203" defer></script>
     <p class="measure" style="margin-top:1.5rem;opacity:0.8">Prefer to skip the form? <a href="https://calendly.com/danielchristopherfox/30-minute" target="_blank" rel="noopener">Grab a time directly.</a></p>
   </div>
 </section>
